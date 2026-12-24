@@ -16,7 +16,7 @@ h1{font:2.4rem/1.1 "Young Serif",serif;margin:0 0 .25rem}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:1rem}
 .s{aspect-ratio:1;border:2px dashed #ffffff70;border-radius:50%;display:grid;place-items:center;font-weight:600}
 .s.on{background:var(--gold);border:0;color:#2d1a22;font-size:1.4rem;transform:rotate(-8deg)}
-.s.free{border-color:var(--gold);color:var(--gold);font-size:.75rem}
+.s.free{border-color:var(--gold);color:var(--gold);font-size:.68rem;line-height:1.2;text-align:center}
 input,button{font:inherit;width:100%;padding:.8rem;border-radius:.75rem;margin-top:.6rem}
 input{border:1px solid #8a9c8f;background:var(--field);color:var(--ink)}
 button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:pointer}
@@ -50,13 +50,13 @@ var PIN="1928",n=0;
 try{n=Math.min(9,parseInt(localStorage.getItem("syuzaa"))||0)}catch(e){}
 function $(i){return document.getElementById(i)}
 function draw(){
-var h="";for(var i=0;i<10;i++)h+=i<n?'<div class="s on">☕</div>':i==9?'<div class="s free">Gratis</div>':'<div class="s">'+(i+1)+'</div>';
+var h="";for(var i=0;i<10;i++)h+=i<n?'<div class="s on">☕</div>':i==9?'<div class="s free">Gratis<br>Coffee</div>':'<div class="s">'+(i+1)+'</div>';
 $("grid").innerHTML=h;
-$("status").textContent=n==10?"Hadiah gratis siap ditukar":n+" dari 10 stempel terkumpul";
-$("btn").textContent=n==10?"Tukar hadiah gratis":"Tambah stempel"}
+$("status").textContent=n==9?"Hadiah gratis siap ditukar":n+" dari 9 stempel terkumpul";
+$("btn").textContent=n==9?"Tukar hadiah gratis":"Tambah stempel"}
 $("btn").onclick=function(){
 if($("pin").value!==PIN){$("msg").textContent="PIN salah. Minta kasir mengisinya JANGAN KEBANYAKAN NGAKALIN PIN!!.";return}
-var redeem=n==10;n=redeem?0:n+1;$("pin").value="";
+var redeem=n==9;n=redeem?0:n+1;$("pin").value="";
 var ok=true;try{localStorage.setItem("syuzaa",n)}catch(e){ok=false}
 $("msg").textContent=(redeem?"Hadiah gratis ditukar.":"Stempel ditambahkan.")+(ok?"":" Browser ini tidak bisa menyimpan stempel.");draw();if(n==9)win()};
 function win(){var c=["#efb53a","#fff","#7fd1a3","#f08a8a"];
