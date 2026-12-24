@@ -31,7 +31,7 @@ button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:poin
 @media(prefers-reduced-motion:reduce){#win div{animation:none}#win i{display:none}}
 </style></head><body><main>
 <h1>Syuzaa Coffee</h1>
-<p>Kumpulkan 10 stempel, yang ke-10 gratis: makanan atau minuman.</p>
+<p>Kumpulkan 10 stempel, yang ke-11 gratis: makanan atau minuman.</p>
 <section class="card">
 <div id="status"></div>
 <div class="grid" id="grid"></div>
@@ -43,7 +43,7 @@ button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:poin
 </main>
 <div id="win" role="dialog" aria-modal="true" aria-label="Selamat" hidden><div>
 <b>Selamat!</b>
-<p>Anda mendapat makanan atau minuman gratis di Syuzaa Coffee. Tunjukkan layar ini ke kasir.</p>
+<p>Anda mendapat makanan atau minuman gratis di Syuzaa Coffee. Tunjukkan layar ini ke kasir. MAMPIR LAGI YA DHER!! </p>
 <button id="ok">Tutup</button></div></div>
 <script>
 var PIN="1928",n=0;
@@ -52,8 +52,8 @@ function $(i){return document.getElementById(i)}
 function draw(){
 var h="";for(var i=0;i<10;i++)h+=i<n?'<div class="s on">☕</div>':i==9?'<div class="s free">Gratis</div>':'<div class="s">'+(i+1)+'</div>';
 $("grid").innerHTML=h;
-$("status").textContent=n==9?"Hadiah gratis siap ditukar":n+" dari 9 stempel terkumpul";
-$("btn").textContent=n==9?"Tukar hadiah gratis":"Tambah stempel"}
+$("status").textContent=n==10?"Hadiah gratis siap ditukar":n+" dari 10 stempel terkumpul";
+$("btn").textContent=n==10?"Tukar hadiah gratis":"Tambah stempel"}
 $("btn").onclick=function(){
 if($("pin").value!==PIN){$("msg").textContent="PIN salah. Minta kasir mengisinya.";return}
 var redeem=n==10;n=redeem?0:n+1;$("pin").value="";
