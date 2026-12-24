@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Syuzaa Coffee – Kartu Loyalitas</title>
-<meta name="claude:search" content="Kartu loyalitas digital Syuzaa Coffee. Pelanggan mengumpulkan 9 stempel lewat PIN kasir lalu mendapat makanan atau minuman gratis. Kartu stempel kopi berwarna hijau pandan.">
+<meta name="claude:search" content="Kartu loyalitas digital Syuzaa Coffee. Pelanggan mengumpulkan stempel lewat PIN kasir dan mendapat kopi gratis pada stempel ke-10. Kartu stempel kopi berwarna hijau pandan.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:poin
 @media(prefers-reduced-motion:reduce){#win div{animation:none}#win i{display:none}}
 </style></head><body><main>
 <h1>Syuzaa Coffee</h1>
-<p>Kumpulkan 9 stempel, yang ke-10 gratis: makanan atau minuman.</p>
+<p>Kumpulkan 10 stempel. Stempel ke-10 gratis kopi.</p>
 <section class="card">
 <div id="status"></div>
 <div class="grid" id="grid"></div>
@@ -43,7 +43,7 @@ button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:poin
 </main>
 <div id="win" role="dialog" aria-modal="true" aria-label="Selamat" hidden><div>
 <b>Selamat!</b>
-<p>Anda mendapat makanan atau minuman gratis di Syuzaa Coffee. Tunjukkan layar ini ke kasir. MAMPIR LAGI YA DHER!! </p>
+<p>Anda mendapat kopi gratis di Syuzaa Coffee. Tunjukkan layar ini ke kasir. MAMPIR LAGI YA DHER!! </p>
 <button id="ok">Tutup</button></div></div>
 <script>
 var PIN="1928",n=0;
@@ -52,16 +52,16 @@ function $(i){return document.getElementById(i)}
 function draw(){
 var h="";for(var i=0;i<10;i++)h+=i<n?'<div class="s on">☕</div>':i==9?'<div class="s free">Gratis<br>Coffee</div>':'<div class="s">'+(i+1)+'</div>';
 $("grid").innerHTML=h;
-$("status").textContent=n==9?"Hadiah gratis siap ditukar":n+" dari 9 stempel terkumpul";
-$("btn").textContent=n==9?"Tukar hadiah gratis":"Tambah stempel"}
+$("status").textContent=n+" dari 10 stempel terkumpul";
+$("btn").textContent="Tambah stempel"}
 $("btn").onclick=function(){
 if($("pin").value!==PIN){$("msg").textContent="PIN salah. Minta kasir mengisinya JANGAN KEBANYAKAN NGAKALIN PIN!!.";return}
-var redeem=n==9;n=redeem?0:n+1;$("pin").value="";
-var ok=true;try{localStorage.setItem("syuzaa",n)}catch(e){ok=false}
-$("msg").textContent=(redeem?"Hadiah gratis ditukar.":"Stempel ditambahkan.")+(ok?"":" Browser ini tidak bisa menyimpan stempel.");draw();if(n==9)win()};
+n=n+1;var free=n==10;$("pin").value="";
+var ok=true;try{localStorage.setItem("syuzaa",free?0:n)}catch(e){ok=false}
+$("msg").textContent=(free?"Kopi gratis!":"Stempel ditambahkan.")+(ok?"":" Browser ini tidak bisa menyimpan stempel.");draw();if(free)win()};
 function win(){var c=["#efb53a","#fff","#7fd1a3","#f08a8a"];
 for(var i=0;i<40;i++){var e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=c[i%4];e.style.animationDelay=Math.random()*3+"s";$("win").appendChild(e)}
 $("win").hidden=false;$("ok").focus()}
-$("ok").onclick=function(){$("win").hidden=true;$("win").querySelectorAll("i").forEach(function(e){e.remove()})};
+$("ok").onclick=function(){$("win").hidden=true;n=0;$("msg").textContent="";draw();$("win").querySelectorAll("i").forEach(function(e){e.remove()})};
 draw();
 </script></body></html>
