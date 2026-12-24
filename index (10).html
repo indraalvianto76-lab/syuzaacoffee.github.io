@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Syuzaa Coffee – Kartu Loyalitas</title>
+<meta name="claude:search" content="Kartu loyalitas digital Syuzaa Coffee. Pelanggan mengumpulkan stempel dengan menjawab pertanyaan kucing dan mendapat kopi atau makanan gratis pada stempel ke-10. Kartu stempel kopi berwarna hijau pandan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Noto+Sans+Javanese&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e6efe6;--ink:#2d1a22;--card:#24573f;--on:#f4f8f0;--gold:#efb53a;--field:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171d19;--ink:#eaf1e8;--field:#252e28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171d19;--ink:#eaf1e8;--field:#252e28;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,sans-serif}
+main{max-width:24rem;margin:auto;padding:2rem 1.25rem}
+h1{font:2.4rem/1.1 "Young Serif",serif;margin:0 0 .25rem}
+.card{background:var(--card);color:var(--on);border-radius:1.5rem;padding:1.25rem;margin:1.5rem 0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:1rem}
+.s{aspect-ratio:1;border:2px dashed #ffffff70;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.s.on{background:var(--gold);border:0;color:#2d1a22;font-size:1.4rem;transform:rotate(-8deg)}
+.s.free{border-color:var(--gold);color:var(--gold);font-size:.68rem;line-height:1.2;text-align:center}
+input,button{font:inherit;width:100%;padding:.8rem;border-radius:.75rem;margin-top:.6rem}
+input{border:1px solid #8a9c8f;background:var(--field);color:var(--ink)}
+button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:pointer}
+#msg{min-height:1.5em}
+.jw{font-family:"Noto Sans Javanese",serif;text-align:center;line-height:2.2;margin:0}
+.top{text-align:left;font-size:1.3rem}
+.card{border:3px double var(--gold);background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><g fill='none' stroke='%23efb53a' stroke-opacity='.28' stroke-width='1.5'><ellipse cx='10' cy='10' rx='12' ry='6' transform='rotate(45 10 10)'/><ellipse cx='30' cy='30' rx='12' ry='6' transform='rotate(45 30 30)'/><ellipse cx='30' cy='10' rx='12' ry='6' transform='rotate(-45 30 10)'/><ellipse cx='10' cy='30' rx='12' ry='6' transform='rotate(-45 10 30)'/></g><circle cx='20' cy='20' r='2' fill='%23efb53a' fill-opacity='.4'/></svg>")}
+.card .s:not(.on),#status,.card .jw{background:var(--card)}
+#status{padding:.3rem .6rem;border-radius:.5rem}
+.card .jw{color:var(--gold);border-top:1px solid #efb53a66;margin-top:1rem;padding-top:.5rem}
+.jw small{display:block;font:.8rem Figtree,sans-serif}
+.ig{display:block;text-align:center;padding:.8rem;border:2px solid var(--card);border-radius:.75rem;color:var(--ink);font-weight:600;text-decoration:none}
+#win{position:fixed;inset:0;background:#10241bee;color:#fff;display:grid;place-items:center;text-align:center;padding:2rem;overflow:hidden;z-index:9}
+#win[hidden]{display:none}
+#win div{max-width:20rem;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#win b{display:block;font:2.6rem "Young Serif",serif;color:var(--gold)}
+#win i{position:absolute;top:-2rem;width:.6rem;height:1rem;animation:fall 3s linear infinite}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#win div{animation:none}#win i{display:none}}
+.kucing{text-align:center;font-weight:600}
+#kucing svg,#winkucing svg{width:12rem;max-width:100%;animation:pop .5s}
+@media(prefers-reduced-motion:reduce){#kucing svg,#winkucing svg{animation:none}}
+.balon{position:relative;border:2px solid var(--card);border-radius:1rem;padding:.75rem;margin-top:.9rem;text-align:center;font-weight:600}
+.balon:before{content:"";position:absolute;top:-.6rem;left:calc(50% - .5rem);border:.5rem solid transparent;border-top:0;border-bottom:.6rem solid var(--card)}
+.balon p{margin:0}
+#jawab{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
+#jawab button{width:auto;padding:.4rem .8rem;border-radius:2rem;margin-top:.6rem}
+.chat p{width:fit-content;max-width:85%;margin:.5rem 0;padding:.6rem .9rem;border-radius:1rem;overflow-wrap:anywhere}
+.chat .cat{background:var(--card);color:var(--on);border-bottom-left-radius:.2rem}
+.chat .dia{background:var(--gold);color:#2d1a22;margin-left:auto;border-bottom-right-radius:.2rem}
+.chat p[hidden]{display:none}
+.kirim{display:flex;gap:.5rem;margin-bottom:1rem}
+.kirim button{width:auto}
+.ucap{position:relative;background:var(--card);color:var(--on);border-radius:1.5rem;padding:.9rem 1rem;margin:1rem 0 .9rem;text-align:center;font-weight:600}
+.ucap:after{content:"";position:absolute;bottom:-.7rem;left:calc(50% - .7rem);border:.7rem solid transparent;border-bottom:0;border-top:.75rem solid var(--card)}
+.dia{width:fit-content;max-width:85%;margin:.25rem 0 0 auto;padding:.6rem .9rem;border-radius:1rem 1rem .2rem 1rem;background:var(--gold);color:#2d1a22;overflow-wrap:anywhere}
+.dia[hidden]{display:none}
+#kucing{cursor:pointer;transition:transform .3s;transform-origin:50% 100%;animation:napas 3s ease-in-out infinite}
+#kucing.nyimak{rotate:-6deg}
+#kucing.loncat{animation:loncat .5s}
+@keyframes napas{50%{transform:scale(1.03)}}
+@keyframes loncat{40%{transform:translateY(-1rem) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#kucing,#kucing.loncat{animation:none}}
+.teman{text-align:center;margin:.75rem 0 0;font-size:.85rem}.teman b{font-size:1.1rem}
+#napas{margin:0 0 .6rem;background:transparent;border:2px solid var(--card);color:var(--ink)}
+</style></head><body><main>
+<p class="jw top" lang="jv">ꦱꦸꦒꦼꦁꦫꦮꦸꦃ<small>Sugeng rawuh (selamat datang)</small></p>
+<h1>Syuzaa Coffee</h1>
+<div class="obrol"><p class="teman"><b>Teman Cerita</b><br>Bukan pengganti psikolog atau konselor.</p>
+<p class="ucap" id="tanya" aria-live="polite"></p>
+<div class="kucing"><div id="kucing" role="button" tabindex="0" aria-label="Elus kucing" onkeydown="if(event.key=='Enter')this.click()"></div><div id="gaya"></div></div>
+<p class="dia" id="saya" hidden></p>
+<div class="kirim"><input id="isi" maxlength="500" aria-label="Jawabanmu" placeholder="Curhat ke kucing..." autocomplete="off"><button id="btn">Kirim</button></div>
+<button id="napas" type="button">Tarik napas bareng kucing (1 menit)</button></div>
+<p>Ngobrol sama si kucing, dapat 1 stempel per hari. Stempel ke-10 gratis kopi atau makanan.</p>
+<section class="card">
+<div id="status"></div>
+<div class="grid" id="grid"></div>
+<p class="jw" lang="jv">꧋ꦩꦠꦸꦂꦤꦸꦮꦸꦤ꧀꧉<small>Matur nuwun (terima kasih)</small></p>
+</section>
+<a class="ig" href="https://www.instagram.com/syuzacoffee_/" target="_blank" rel="noopener">Follow Instagram @syuzacoffee_</a>
+</main>
+<div id="win" role="dialog" aria-modal="true" aria-label="Selamat" hidden><div>
+<div id="winkucing" style="background:#f4f8f0;border-radius:1rem;padding:.5rem;animation:none"></div>
+<b>Selamat!</b>
+<p>Anda mendapat kopi atau makanan gratis di Syuzaa Coffee. Tunjukkan layar ini ke kasir. MAMPIR LAGI YA DHER!! </p>
+<button id="ok">Tutup</button></div></div>
+<script>
+var n=0;
+try{n=Math.min(9,parseInt(localStorage.getItem("syuzaa"))||0)}catch(e){}
+function $(i){return document.getElementById(i)}
+var GAYA=["Menunggu kopi","Seruput pertama","Tiup dulu, panas","Merem menikmati","Es kopi sedotan","Gaya kacamata","Bersulang","Dobel cangkir","Jatuh cinta","Semangat, 1 lagi!","Raja kopi"];
+function kucing(k){
+var K=' stroke="#2d1a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',O="#f2a65a";
+function P(d,f){return '<path d="'+d+'" fill="'+(f||"none")+'"'+K+'/>'}
+function C(x,y,r,f){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+K+'/>'}
+function T(x,y,t,z){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||22)+'" text-anchor="middle">'+t+'</text>'}
+function cup(x,y,r,z){var u=k==6||k==7;return '<g transform="translate('+x+' '+y+') rotate('+(r||0)+') scale('+(z||1)+')">'+P("M17 -8q22 0 12 16h-12")+P("M-18 -14H18V8Q18 20 0 20T-18 8Z","#fff")+(u?P("M-6 -22q-6-8 0-15M7 -22q-6-8 0-15"):"")+C(-10,16,8,O)+C(10,16,8,O)+'</g>'}
+var s=P("M150 150q40 0 28-40")+'<ellipse cx="100" cy="140" rx="50" ry="34" fill="'+O+'"'+K+'/>'+P("M58 50L55 8L90 28Z",O)+P("M142 50L145 8L110 28Z",O)+C(100,68,48,O)+P("M92 22l3 14M108 22l-3 14")+P("M70 78L36 72M70 87L38 92M130 78l34-6M130 87l32 5")+P("M96 76h8l-4 5Z","#e8707a");
+var buka=C(80,62,5,"#2d1a22")+C(120,62,5,"#2d1a22"),merem=P("M70 64q10-11 20 0M110 64q10-11 20 0"),senyum=P("M88 86q6 7 12 0q6 7 12 0");
+var mata=buka,mulut=senyum,x="";
+if(k==0){mata=P("M70 62h20M110 62h20");x=T(165,35,"z z")}
+if(k==2){mulut=C(100,90,6,"#fff");x=P("M92 100l-8 8M108 100l8 8M100 102v10")}
+if(k==3||k==10)mata=merem;
+if(k==5)mata=P("M66 54h28v12q-14 10-28 0ZM106 54h28v12q-14 10-28 0ZM94 57h12","#2d1a22");
+if(k==6){mata=C(80,62,5,"#2d1a22")+P("M110 62q10-9 20 0")}
+if(k==8){mata=T(80,71,"❤️")+T(120,71,"❤️");x=T(35,40,"❤️")+T(168,30,"❤️",16)}
+if(k==9){mata=T(80,71,"⭐")+T(120,71,"⭐");mulut=P("M86 84q14 24 28 0Z","#e8707a");x=T(32,40,"✨")+T(170,45,"✨")}
+if(k==10){mulut=P("M86 84q14 24 28 0Z","#e8707a");x=P("M76 26L72 0L88 12L100 -4L112 12L128 0L124 26Z","#efb53a")+T(30,50,"🎉",28)+T(172,50,"🎉",28)}
+s+=mata+mulut+x;
+if(k==0)s+=C(80,150,9,O)+C(120,150,9,O);
+else if(k==1)s+=cup(100,112,-10);
+else if(k==2)s+=cup(100,135);
+else if(k==3)s+=cup(100,106,14);
+else if(k==4)s+=P("M102 88L112 118")+cup(108,135)+P("M95 128l9-5 5 9-9 5Z","#bde3f5");
+else if(k==6)s+=cup(166,100,20)+C(68,150,9,O);
+else if(k==7)s+=cup(45,125,-18)+cup(155,125,18);
+else if(k==10)s+=cup(100,128,0,1.5);
+else s+=cup(100,128,k==5?14:0);
+return '<svg viewBox="0 -8 200 185" role="img" aria-label="Kucing ngopi: '+GAYA[k]+'">'+s+'</svg>'}
+var TANYA=["Meong! Halo, aku kucing Syuzaa. Gimana kabarmu hari ini?","Kamu ke sini sama siapa? Cerita dong ke aku.","Aku penasaran, kamu tim kopi apa?","Lagi sibuk apa nih? Aku mau dengar.","Kamu suka kopiku dingin atau panas?","Enaknya ngopi bareng aku sambil ngapain?","Mood kamu sekarang gimana? Bisik ke aku.","Aku lapar nih. Kamu suka ngemil apa?","Kamu udah sayang aku sama Syuzaa belum?","Tinggal 1 lagi! Kamu mau hadiah apa dariku?","Horeee! Kamu dapat hadiah. Aku ikut senang!"];
+var BALAS=["Makasih udah cerita!","Wah, aku suka!","Aku dengerin kok.","Siap, meong!"];
+function draw(){
+$("kucing").innerHTML=kucing(n);$("gaya").textContent=GAYA[n];
+var h="";for(var i=0;i<10;i++)h+=i<n?'<div class="s on">☕</div>':i==9?'<div class="s free">Gratis</div>':'<div class="s">'+(i+1)+'</div>';
+$("grid").innerHTML=h;
+$("status").textContent=n+" dari 10 stempel terkumpul"}
+var tgl="",obrolan=0;
+try{tgl=localStorage.getItem("syuzaa_tgl")||""}catch(e){}
+var serius=false;
+var KRISIS=/bunuh ?diri|bundir|(pengen|pengin|pingin|ingin|mau|pgn) ?(mati|mati aja)\b|(akhiri|mengakhiri|ngakhirin) hidup|(nyakitin|menyakiti|melukai|lukai) diri|self ?harm|(ga|gak|nggak|tidak|tak) (mau|ingin|pengen|kuat) (hidup|lagi)|(capek|cape|lelah) hidup/i;
+var RASA=[
+[/(ga|gak|nggak|enggak|tidak) (lagi )?(sedih|capek|cape|galau|marah|kesal)/i,["Syukurlah. Aku senang dengarnya.","Bagus, semoga harimu terus ringan."]],
+[/sedih|nangis|kecewa|galau|hampa/i,["Makasih sudah mau cerita. Sedih itu nggak apa-apa, aku dengerin.","Pelan-pelan aja. Nggak harus kuat terus kok.","Peluk dari aku. Mau cerita apa yang terjadi?"]],
+[/capek|cape|lelah|stres|pusing|tugas|kerja|skripsi/i,["Kamu sudah berusaha keras hari ini. Istirahat sebentar, ya.","Wajar capek. Bagian mana yang paling berat?","Satu-satu aja. Aku temenin sambil ngopi."]],
+[/marah|kesal|kesel|sebel|emosi/i,["Wajar kalau kesal. Keluarin aja di sini.","Aku ngerti. Tarik napas dulu, terus ceritain."]],
+[/putus|mantan|pacar|gebetan|selingkuh/i,["Urusan hati memang berat. Kamu berharga, ya.","Aku dengerin. Kamu sendiri maunya gimana?"]],
+[/sendiri|kesepian|sepi/i,["Aku temenin di sini. Ada teman yang bisa kamu sapa hari ini?","Senang kamu mampir. Ceritain harimu, dong."]],
+[/senang|seneng|bahagia|happy|lulus|gajian|baik/i,["Wah, ikut senang! Kamu pantas dapat itu.","Meong, seru banget! Cerita lagi dong."]],
+[/makasih|terima kasih|thanks/i,["Sama-sama. Kapan pun mampir, aku ada.","Aku yang makasih sudah ditemenin."]],
+[/halo|hai|hello|pagi|siang|sore|malam/i,["Halo! Senang ketemu kamu. Harimu gimana?","Hai! Sini duduk, mau cerita apa?"]],
+[/kopi|latte|americano|ngopi/i,["Pilihan enak! Kopi paling pas sambil cerita.","Aku juga suka. Kamu biasanya pesan apa?"]]];
+var umum=["Aku dengerin. Terus gimana?","Oh gitu. Gimana perasaanmu soal itu?","Makasih sudah berbagi. Lanjut, ya.","Meong, aku simak kok."],giliran=0;
+function balas(t){var k=giliran++;for(var i=0;i<RASA.length;i++)if(RASA[i][0].test(t))return RASA[i][1][k%RASA[i][1].length];return umum[k%umum.length]}
+var tgl="";
+try{tgl=localStorage.getItem("syuzaa_tgl")||""}catch(e){}
+function kirim(){
+var t=$("isi").value.trim();if(!t)return;
+if(jalan)stop();$("isi").value="";$("saya").textContent=t;$("saya").hidden=false;
+if(KRISIS.test(t)){serius=true;$("tanya").textContent="Terima kasih sudah cerita. Aku khawatir sama keselamatanmu. Aku cuma program dan tidak bisa menolong sendiri. Tolong hubungi 119 ekstensi 8 (gratis) atau healing119.id sekarang, dan minta orang terdekat menemanimu. Kalau sedang dalam bahaya, telepon 119 atau pergi ke IGD.";return}
+if(serius){$("tanya").textContent="Aku ingin kamu aman. Hubungi 119 ekstensi 8 dan beri tahu orang terdekat sekarang, ya.";return}
+var hari=new Date().toDateString(),j=balas(t);
+$("kucing").classList.remove("nyimak");
+if(tgl==hari||n>=10){$("tanya").textContent=j;gaya(/sedih|capek|stres|marah|putus/i.test(t)?3:1);return}
+tgl=hari;n=n+1;var free=n==10;
+try{localStorage.setItem("syuzaa",free?0:n);localStorage.setItem("syuzaa_tgl",hari)}catch(e){}
+$("tanya").textContent=j+" (1 stempel buat kamu.)";
+draw();if(free)win();else if(!/sedih|nangis|kecewa|marah|kesal|putus|capek|stres/i.test(t))gaya(9);else gaya(3)}
+$("btn").onclick=kirim;
+var jalan;
+function stop(p){clearInterval(jalan);jalan=0;$("napas").textContent="Tarik napas bareng kucing (1 menit)";if(p)$("tanya").textContent=p}
+$("napas").onclick=function(){
+if(jalan){stop("Kita berhenti dulu. Aku tetap di sini.");return}
+var d=0;$("napas").textContent="Berhenti";
+function detik(){if(d>=60){stop("Sudah 1 menit. Bagaimana rasanya sekarang?");return}
+$("tanya").textContent=d%10<4?"Tarik napas pelan... "+(d%10+1):"Embuskan pelan... "+(d%10-3);d++}
+detik();jalan=setInterval(detik,1000)};
+var balik,SENTUH=[[8,"Purrr... aku suka dielus."],[2,"Eh, kopiku masih panas!"],[6,"Bersulang dulu, yuk!"],[5,"Keren nggak kacamataku?"],[3,"Hmm, wangi kopinya..."],[9,"Meong! Kamu mau cerita?"]];
+function gaya(k){clearTimeout(balik);var e=$("kucing");e.innerHTML=kucing(k);e.classList.remove("loncat");void e.offsetWidth;e.classList.add("loncat");balik=setTimeout(function(){e.innerHTML=kucing(n)},2500)}
+var ke=0;
+$("kucing").onclick=function(){if(serius)return;var a=SENTUH[ke++%SENTUH.length];gaya(a[0]);$("tanya").textContent=a[1]};
+$("isi").oninput=function(){$("kucing").classList.toggle("nyimak",!!this.value)};
+$("isi").onkeydown=function(e){if(e.key=="Enter"){e.preventDefault();kirim()}};
+function win(){var c=["#efb53a","#fff","#7fd1a3","#f08a8a"];
+for(var i=0;i<40;i++){var e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=c[i%4];e.style.animationDelay=Math.random()*3+"s";$("win").appendChild(e)}
+$("winkucing").innerHTML=kucing(10);$("win").hidden=false;$("ok").focus()}
+$("ok").onclick=function(){$("win").hidden=true;n=0;$("saya").hidden=true;$("tanya").textContent=TANYA[0];draw();$("win").querySelectorAll("i").forEach(function(e){e.remove()})};
+$("tanya").textContent=TANYA[n];draw();
+</script></body></html>
