@@ -31,7 +31,7 @@ button{border:0;background:var(--gold);color:#2d1a22;font-weight:600;cursor:poin
 @media(prefers-reduced-motion:reduce){#win div{animation:none}#win i{display:none}}
 </style></head><body><main>
 <h1>Syuzaa Coffee</h1>
-<p>Kumpulkan 10 stempel, yang ke-11 gratis: makanan atau minuman.</p>
+<p>Kumpulkan 9 stempel, yang ke-10 gratis: makanan atau minuman.</p>
 <section class="card">
 <div id="status"></div>
 <div class="grid" id="grid"></div>
@@ -55,7 +55,7 @@ $("grid").innerHTML=h;
 $("status").textContent=n==10?"Hadiah gratis siap ditukar":n+" dari 10 stempel terkumpul";
 $("btn").textContent=n==10?"Tukar hadiah gratis":"Tambah stempel"}
 $("btn").onclick=function(){
-if($("pin").value!==PIN){$("msg").textContent="PIN salah. Minta kasir mengisinya.";return}
+if($("pin").value!==PIN){$("msg").textContent="PIN salah. Minta kasir mengisinya JANGAN KEBANYAKAN NGAKALIN PIN!!.";return}
 var redeem=n==10;n=redeem?0:n+1;$("pin").value="";
 var ok=true;try{localStorage.setItem("syuzaa",n)}catch(e){ok=false}
 $("msg").textContent=(redeem?"Hadiah gratis ditukar.":"Stempel ditambahkan.")+(ok?"":" Browser ini tidak bisa menyimpan stempel.");draw();if(n==9)win()};
